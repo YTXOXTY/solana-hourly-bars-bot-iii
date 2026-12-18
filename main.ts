@@ -41,8 +41,10 @@
 import { runBars, type BuyInput, type SellInput } from './vendor/makefun-bars.ts';
 
 // Tuned over 139 variants on rolling 72h dev windows plus a
-// sign-mirrored copy, then stress-checked at 2x fees and on
-// noise-perturbed paths.
+// sign-mirrored copy, then stress-checked at 2x fees, on
+// noise-perturbed paths, and at every window offset (step 1).
+// The winning combination beat the previous sprint's configuration
+// on the robust score in both regimes.
 const EXPO_MAX = 0.95;        // ceiling before the volatility cap
 const EXPO_START = 0.70;      // invested at the open; rest is reserve
 const RAMP_END_BAR = 24;      // reserve fully in by this bar
